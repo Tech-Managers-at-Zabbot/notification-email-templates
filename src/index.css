@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+  :root {
+    /* Zabbot Brand Colors */
+    --background: 216 43% 97%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 226 68% 21%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 205 72% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 216 30% 94%;
+    --muted-foreground: 215 14% 34%;
+
+    --accent: 45 95% 52%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 216 30% 90%;
+    --input: 216 30% 90%;
+    --ring: 205 72% 45%;
+
+    --radius: 1rem;
+
+    /* Custom Zabbot tokens */
+    --zabbot-primary: 226 68% 21%;
+    --zabbot-accent: 205 72% 45%;
+    --zabbot-yellow: 45 95% 52%;
+    --zabbot-cream: 40 60% 97%;
+    --zabbot-warm: 30 30% 96%;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 216 43% 97%;
+
+    --card: 226 50% 15%;
+    --card-foreground: 216 43% 97%;
+
+    --popover: 226 50% 15%;
+    --popover-foreground: 216 43% 97%;
+
+    --primary: 205 72% 55%;
+    --primary-foreground: 222 47% 11%;
+
+    --secondary: 226 68% 30%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 226 40% 20%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 45 95% 52%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 226 40% 25%;
+    --input: 226 40% 25%;
+    --ring: 205 72% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Fraunces', serif;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  }
+}
+
+/* Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out forwards;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
